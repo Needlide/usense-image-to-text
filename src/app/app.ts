@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ImageToText } from './features/image-to-text/image-to-text';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [ImageToText],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

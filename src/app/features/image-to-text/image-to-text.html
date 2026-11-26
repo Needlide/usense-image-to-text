@@ -1,1 +1,23 @@
-<p>image-to-text works!</p>
+<section class="container">
+  <h1>Retrieve text from your image</h1>
+  <p class="support-message">
+    JPEG or PNG, up to 2 MB. Note that the free API tier only processes images up to 200 KB.
+  </p>
+
+  <app-image-uploader [disabled]="isLoading()" (fileSelected)="onFileSelected($event)" />
+
+  @if (previewUrl(); as url) {
+    <app-image-preview [src]="url" />
+    <button type="button" (click)="extract()" [disabled]="isLoading()">
+      {{ isLoading() ? 'Extracting…' : 'Extract text' }}
+    </button>
+  }
+
+  @if (errorMessage(); as message) {
+    <strong role="alert">{{ message }}</strong>
+  }
+
+  @if (status() === 'success') {
+    <app-text-result [text]="text()" />
+  }
+</section>
